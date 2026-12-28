@@ -1,40 +1,41 @@
-import { Container, Kicker } from "./ui";
+import { BareMetalStack } from "./BareMetalStack";
+import { Container, Heading, Kicker, Accent } from "./ui";
 
 const attributes = [
-  { k: "Tenancy", v: "Single tenant. The whole node is yours, with no other customers on the host." },
-  { k: "Access", v: "Full root access to the hardware. Bring your own OS image, drivers and stack." },
-  { k: "Consistency", v: "No neighbouring workloads on your GPUs, so results stay repeatable." },
-  { k: "Commitment", v: "Monthly or long-term terms. Capacity you hold, not capacity you queue for." },
+  { title: "Single tenant", body: "The whole node is yours." },
+  { title: "Full root access", body: "Your OS, drivers and stack." },
+  { title: "Repeatable results", body: "No neighbouring workloads." },
+  { title: "Monthly or long-term", body: "Capacity you hold." },
 ];
 
 export function Overview() {
   return (
-    <section id="overview" aria-labelledby="overview-title" className="relative py-28 sm:py-40">
+    <section id="overview" aria-labelledby="overview-title" className="relative overflow-hidden py-16 sm:py-20">
       <Container>
-        <Kicker index="01">Why bare metal</Kicker>
-        <h2 id="overview-title" className="sr-only">
-          Why dedicated B300 bare metal
-        </h2>
-        <p
-          data-reveal
-          className="mt-10 max-w-[62rem] text-[1.75rem] font-normal leading-[1.22] tracking-[-0.025em] text-smoke sm:text-[2.75rem]"
-        >
-          Your workloads run on <span className="text-pearl">dedicated NVIDIA B300 hardware</span>, with{" "}
-          <span className="text-pearl">no shared tenancy and full root access</span>, inside <span className="text-pearl">U.S. Tier III data centers</span>, on{" "}
-          <em className="not-italic text-green">terms that fit your roadmap.</em>
-        </p>
+        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+          <div>
+            <Kicker index="01">Why bare metal</Kicker>
+            <Heading id="overview-title" className="mt-8 lg:text-[4rem]">
+              Nothing between you and <Accent className="whitespace-nowrap">the hardware.</Accent>
+            </Heading>
+            <p className="mt-6 max-w-md text-balance text-lg leading-relaxed text-ash">
+              Dedicated NVIDIA B300 nodes in U.S. Tier III data centers.
+            </p>
+          </div>
+          <BareMetalStack />
+        </div>
 
-        <dl className="mt-20 grid gap-px overflow-hidden border-y border-hair bg-hair sm:grid-cols-2 lg:grid-cols-4">
-          {attributes.map((a, i) => (
-            <div key={a.k} data-reveal className="bg-obsidian py-8 pr-8 sm:px-8 sm:first:pl-0 lg:[&:nth-child(4n+1)]:pl-0">
-              <dt className="flex items-baseline gap-3">
-                <span className="tabular font-mono text-xs text-green">0{i + 1}</span>
-                <span className="text-xl font-medium tracking-[-0.02em] text-pearl">{a.k}</span>
-              </dt>
-              <dd className="mt-4 leading-relaxed text-ash">{a.v}</dd>
-            </div>
+        <ul data-reveal-group className="mt-12 grid border-t border-hair-strong sm:grid-cols-2 lg:grid-cols-4">
+          {attributes.map((a) => (
+            <li
+              key={a.title}
+              className="border-b border-hair py-5 sm:py-7 sm:even:border-l sm:even:pl-8 lg:border-b-0 lg:pb-0 lg:[&:not(:first-child)]:border-l lg:[&:not(:first-child)]:pl-8"
+            >
+              <h3 className="text-xl font-medium tracking-[-0.02em] text-pearl">{a.title}</h3>
+              <p className="mt-2 text-ash">{a.body}</p>
+            </li>
           ))}
-        </dl>
+        </ul>
       </Container>
     </section>
   );

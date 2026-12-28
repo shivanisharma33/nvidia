@@ -3,7 +3,7 @@ import { ArrowUpRight, Container, Heading, Kicker, Accent } from "./ui";
 
 export function Performance() {
   return (
-    <section id="performance" aria-labelledby="performance-title" className="relative overflow-hidden border-t border-hair py-28 sm:py-36">
+    <section id="performance" aria-labelledby="performance-title" className="relative overflow-hidden border-t border-hair py-16 sm:py-20">
       <div aria-hidden className="absolute left-1/2 top-0 -z-10 h-[500px] w-[900px] -translate-x-1/2 rounded-full bg-green/[0.05] blur-[120px]" />
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -18,7 +18,7 @@ export function Performance() {
           </p>
         </div>
 
-        <div className="mt-20 grid border-t border-hair sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid border-t border-hair sm:grid-cols-2 lg:grid-cols-4">
           {comparisons.map((c, i) => {
             const ratio = Number((c.b300 / c.b200).toFixed(1));
             return (
@@ -61,7 +61,7 @@ export function Performance() {
           Ratios calculated from NVIDIA&rsquo;s published HGX B300 and HGX B200 figures. Attention performance is listed by NVIDIA relative to Blackwell.
         </p>
 
-        <figure data-reveal className="mx-auto mt-28 max-w-4xl text-center">
+        <figure data-reveal className="mx-auto mt-16 max-w-4xl text-center">
           <blockquote className="text-[1.8rem] font-extrabold leading-[1.2] tracking-[-0.035em] text-pearl sm:text-[2.6rem]">
             &ldquo;Boosts dense FP4 performance by <span className="text-green-soft">1.5x</span> and attention performance
             by <span className="text-green-soft">2x</span> over DGX B200.&rdquo;
@@ -71,7 +71,7 @@ export function Performance() {
           </figcaption>
         </figure>
 
-        <div data-reveal className="mt-28 grid gap-12 rounded-[28px] border border-hair bg-onyx/60 p-8 sm:p-12 lg:grid-cols-[0.9fr_1.1fr]">
+        <div data-reveal className="mt-16 grid gap-12 rounded-[28px] border border-hair bg-onyx/60 p-8 sm:p-12 lg:grid-cols-[0.9fr_1.1fr]">
           <div>
             <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-green">Full transparency</p>
             <h3 className="mt-4 text-[1.9rem] font-medium leading-tight tracking-[-0.03em] text-pearl">

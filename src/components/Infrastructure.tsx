@@ -25,7 +25,7 @@ const featureIcons: Record<(typeof facilityFeatures)[number]["icon"], ReactNode>
 
 export function Infrastructure() {
   return (
-    <section id="infrastructure" aria-labelledby="infrastructure-title" className="relative border-t border-hair py-28 sm:py-36">
+    <section id="infrastructure" aria-labelledby="infrastructure-title" className="relative border-t border-hair py-16 sm:py-20">
       <Container>
         <Kicker index="05">Infrastructure</Kicker>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -38,7 +38,7 @@ export function Infrastructure() {
           </p>
         </div>
 
-        <div className="mt-16 grid overflow-hidden rounded-[32px] border border-hair bg-onyx lg:grid-cols-[1.25fr_1fr]">
+        <div className="mt-12 grid overflow-hidden rounded-[32px] border border-hair bg-onyx lg:grid-cols-[1.25fr_1fr]">
           {/* Photo */}
           <figure data-reveal className="relative min-h-[380px] overflow-hidden border-b border-hair lg:min-h-[560px] lg:border-b-0 lg:border-r">
             <Image
@@ -122,7 +122,7 @@ export function Infrastructure() {
           ))}
         </ul>
 
-        <div className="mt-14 flex flex-col items-start gap-8 border-t border-hair pt-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col items-start gap-8 border-t border-hair pt-10 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ash">
             Infrastructure partners
           </p>

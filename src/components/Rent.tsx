@@ -3,7 +3,7 @@ import { Check, Container, Heading, Kicker, Accent } from "./ui";
 
 export function Rent() {
   return (
-    <section id="rent" aria-labelledby="rent-title" className="border-t border-hair bg-onyx py-28 sm:py-36">
+    <section id="rent" aria-labelledby="rent-title" className="border-t border-hair bg-onyx py-16 sm:py-20">
       <Container>
         <Kicker index="06">Monthly &amp; long-term rentals</Kicker>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -15,7 +15,7 @@ export function Rent() {
           </p>
         </div>
 
-        <div className="mt-16 grid overflow-hidden rounded-[28px] border border-hair md:grid-cols-2">
+        <div className="mt-12 grid overflow-hidden rounded-[28px] border border-hair md:grid-cols-2">
           {terms.map((t, i) => (
             <article
               key={t.name}
@@ -38,7 +38,7 @@ export function Rent() {
           ))}
         </div>
 
-        <div className="mt-28">
+        <div className="mt-16">
           <h3 className="text-[1.6rem] font-medium tracking-[-0.03em] text-pearl">
             How it <Accent>works</Accent>
           </h3>

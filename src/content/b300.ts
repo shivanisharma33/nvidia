@@ -56,7 +56,6 @@ export const sectionNav = [
   { href: "#performance", label: "Performance" },
   { href: "#workloads", label: "Workloads" },
   { href: "#infrastructure", label: "Infrastructure" },
-  { href: "#rent", label: "Rent" },
 ];
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [

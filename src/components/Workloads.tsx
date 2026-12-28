@@ -8,7 +8,7 @@ export function Workloads() {
   const [active, setActive] = useState(0);
 
   return (
-    <section id="workloads" aria-labelledby="workloads-title" className="border-t border-hair bg-onyx py-28 sm:py-36">
+    <section id="workloads" aria-labelledby="workloads-title" className="border-t border-hair bg-onyx py-16 sm:py-20">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
@@ -20,7 +20,7 @@ export function Workloads() {
           <p className="max-w-sm text-lg leading-relaxed text-ash">How dedicated B300 capacity maps to the work your team does.</p>
         </div>
 
-        <div className="mt-16 flex flex-col gap-3 lg:h-[600px] lg:flex-row">
+        <div className="mt-12 flex flex-col gap-3 lg:h-[600px] lg:flex-row">
           {workloads.map((w, i) => {
             const open = i === active;
             return (

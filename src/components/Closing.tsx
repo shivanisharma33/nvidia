@@ -5,7 +5,7 @@ import gpu from "../../public/images/b300-gpu.png";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden border-t border-hair py-28 sm:py-36">
+    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden border-t border-hair py-16 sm:py-20">
       <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_78%_50%,rgb(45_255_122/0.12),transparent_70%),radial-gradient(30%_40%_at_78%_60%,rgb(45_255_122/0.08),transparent_70%)]" />
       <Container>
         <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
@@ -40,7 +40,7 @@ export function FinalCta() {
 
 export function Sources() {
   return (
-    <section aria-labelledby="sources-title" className="border-t border-hair bg-onyx py-16">
+    <section aria-labelledby="sources-title" className="border-t border-hair bg-onyx py-12">
       <Container>
         <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
           <div>

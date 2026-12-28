@@ -1,7 +1,6 @@
-import Image from "next/image";
 import { CONTACT_URL, heroCallouts, proofPoints } from "@/content/b300";
+import { HeroModel } from "./HeroModel";
 import { ButtonLink, Container, Icon } from "./ui";
-import gpu from "../../public/images/b300-gpu.png";
 
 type Callout = (typeof heroCallouts)[number];
 
@@ -111,19 +110,7 @@ export function Hero() {
             <div aria-hidden className="absolute left-1/2 top-[55%] -z-10 h-[60%] w-[90%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-green/10 blur-[80px]" />
             <div className="in-emerge" style={{ ["--d" as string]: "350ms" }}>
               <div data-parallax>
-                <Image
-                  src={gpu}
-                  alt="NVIDIA B300 GPU module with eight Blackwell Ultra SXM units and gold NVIDIA heatsink"
-                  preload
-                  loading="eager"
-                  fetchPriority="high"
-                  sizes="(min-width: 640px) 420px, 78vw"
-                  className="relative h-auto w-full drop-shadow-[0_40px_60px_rgb(0_0_0/0.7)]"
-                />
-                {/* floor reflection */}
-                <div aria-hidden className="pointer-events-none -mt-2 h-28 overflow-hidden opacity-25 [mask-image:linear-gradient(to_bottom,black,transparent_80%)]">
-                  <Image src={gpu} alt="" sizes="420px" className="h-auto w-full -scale-y-100 blur-[1px]" />
-                </div>
+                <HeroModel />
               </div>
             </div>
             <div aria-hidden className="absolute inset-x-[-40%] bottom-28 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
@@ -150,7 +137,7 @@ export function Hero() {
       </div>
 
       {/* Proof band (from the banner) */}
-      <Container className="relative mt-16 pb-6">
+      <Container className="relative mt-12 pb-0">
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-hair bg-hair sm:grid-cols-3" aria-label="Highlights">
           {proofPoints.map((p) => (
             <li key={p.title} className="flex items-center gap-4 bg-obsidian px-6 py-5">
