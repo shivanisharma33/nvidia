@@ -71,12 +71,12 @@ export function SiteFooter() {
               <div key={c.title}>
                 <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.1em] text-pearl">{c.title}</h2>
                 {c.body && <p className="mt-4 max-w-[165px] text-sm leading-[1.6] text-ash">{c.body}</p>}
-                <ul className={c.body ? "mt-2.5" : "mt-4 space-y-2.5"}>
+                <ul className={c.body ? "mt-2.5" : "mt-2.5 md:mt-4 md:space-y-2.5"}>
                   {c.links.map((l) => (
                     <li key={l.label}>
                       <a
                         href={l.href}
-                        className={`text-sm leading-[1.6] transition-colors ${
+                        className={`inline-block py-1.5 text-sm leading-[1.4] transition-colors md:py-0 md:leading-[1.6] ${
                           c.body ? "font-bold text-green hover:text-green-soft" : "text-ash hover:text-pearl"
                         }`}
                       >
@@ -96,7 +96,7 @@ export function SiteFooter() {
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {footerLegal.map((l) => (
               <li key={l.label}>
-                <a href={l.href} className="transition-colors hover:text-pearl">
+                <a href={l.href} className="inline-block py-1.5 transition-colors hover:text-pearl md:py-0">
                   {l.label}
                 </a>
               </li>

@@ -2,10 +2,8 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { Hero } from "@/components/Hero";
 import { Overview } from "@/components/Overview";
 import { Specs } from "@/components/Specs";
-import { Performance } from "@/components/Performance";
 import { Workloads } from "@/components/Workloads";
 import { Infrastructure } from "@/components/Infrastructure";
-import { FinalCta } from "@/components/Closing";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Motion } from "@/components/Motion";
 
@@ -17,10 +15,8 @@ export default function Home() {
         <Hero />
         <Overview />
         <Specs />
-        <Performance />
         <Workloads />
         <Infrastructure />
-        <FinalCta />
       </main>
       <SiteFooter />
       <Motion />

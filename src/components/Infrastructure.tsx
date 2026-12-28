@@ -27,7 +27,7 @@ export function Infrastructure() {
   return (
     <section id="infrastructure" aria-labelledby="infrastructure-title" className="relative border-t border-hair py-16 sm:py-20">
       <Container>
-        <Kicker index="05">Infrastructure</Kicker>
+        <Kicker index="04">Infrastructure</Kicker>
         <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <Heading id="infrastructure-title" className="max-w-3xl">
             U.S. data halls, <Accent>engineered for uptime.</Accent>

@@ -12,7 +12,7 @@ export function Workloads() {
       <Container>
         <div className="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <Kicker index="04">Workloads</Kicker>
+            <Kicker index="03">Workloads</Kicker>
             <Heading id="workloads-title" className="mt-8 max-w-3xl">
               From first run <Accent>to production.</Accent>
             </Heading>
@@ -46,7 +46,7 @@ export function Workloads() {
                   >
                     <span className={`tabular font-mono text-xs text-green transition-opacity duration-500 ${open ? "lg:opacity-0" : ""}`}>0{i + 1}</span>
                     <span
-                      className={`text-xl font-medium tracking-[-0.02em] text-pearl transition-opacity duration-500 lg:[writing-mode:vertical-rl] lg:rotate-180 lg:whitespace-nowrap ${
+                      className={`flex-1 text-xl font-medium tracking-[-0.02em] text-pearl transition-opacity duration-500 lg:flex-none lg:[writing-mode:vertical-rl] lg:rotate-180 lg:whitespace-nowrap ${
                         open ? "lg:opacity-0" : "lg:opacity-100"
                       }`}
                     >
@@ -54,7 +54,7 @@ export function Workloads() {
                     </span>
                     <span
                       aria-hidden
-                      className={`flex h-8 w-8 items-center justify-center rounded-full border border-hair-strong text-pearl transition-transform duration-500 lg:hidden ${open ? "rotate-45" : ""}`}
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hair-strong text-pearl transition-transform duration-500 lg:hidden ${open ? "rotate-45" : ""}`}
                     >
                       +
                     </span>
@@ -82,11 +82,11 @@ export function Workloads() {
                         ))}
                       </ul>
                     </div>
-                    <dl className="grid grid-cols-2 gap-px lg:pointer-events-auto overflow-hidden rounded-2xl border border-hair bg-hair xl:grid-cols-1">
+                    <dl className="grid gap-px min-[375px]:grid-cols-2 lg:pointer-events-auto overflow-hidden rounded-2xl border border-hair bg-hair xl:grid-cols-1">
                       {w.figures.map((f) => (
-                        <div key={f.label} className="flex flex-col-reverse bg-obsidian/80 p-5">
-                          <dt className="mt-2 font-mono text-[0.64rem] uppercase tracking-[0.14em] text-ash">{f.label}</dt>
-                          <dd className="tabular whitespace-nowrap text-[1.7rem] font-medium leading-none tracking-[-0.03em] text-pearl">
+                        <div key={f.label} className="flex flex-col-reverse bg-obsidian/80 p-4 min-[520px]:p-5">
+                          <dt className="mt-2 font-mono text-[0.69rem] uppercase tracking-[0.14em] text-ash">{f.label}</dt>
+                          <dd className="tabular whitespace-nowrap text-[1.3rem] font-medium min-[520px]:text-[1.7rem] leading-none tracking-[-0.03em] text-pearl">
                             {f.value}
                           </dd>
                         </div>

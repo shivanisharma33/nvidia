@@ -39,7 +39,7 @@ function check(input: HTMLInputElement): string | undefined {
 }
 
 const control =
-  "mt-2 block w-full rounded-xl border border-hair-strong bg-white/[0.03] px-4 text-base text-pearl transition-colors placeholder:text-smoke hover:border-white/25 focus:border-green/60 focus:bg-white/[0.05] aria-invalid:border-[#ff8f8f]/70";
+  "mt-2 block w-full rounded-xl border border-hair-strong bg-white/[0.03] px-4 text-base text-pearl transition-colors placeholder:text-smoke lg:px-3.5 hover:border-white/25 focus:border-green/60 focus:bg-white/[0.05] aria-invalid:border-[#ff8f8f]/70";
 
 function TextField({
   name,
@@ -91,7 +91,7 @@ function InterestChannel() {
         {interests.map(({ value, label }) => (
           <label key={value} className="relative cursor-pointer">
             <input type="radio" name="interest" value={value} defaultChecked={value === DEFAULT_INTEREST} className="peer sr-only" />
-            <span className="flex h-10 items-center whitespace-nowrap rounded-full border border-hair-strong bg-white/[0.03] px-4 text-sm font-medium text-silver transition-colors hover:border-white/25 hover:text-pearl peer-checked:border-green/60 peer-checked:bg-green/[0.12] peer-checked:text-green peer-focus-visible:outline-[1.5px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green">
+            <span className="flex h-9 items-center whitespace-nowrap rounded-full border border-hair-strong bg-white/[0.03] px-3.5 text-[13px] font-medium text-silver transition-colors hover:border-white/25 hover:text-pearl peer-checked:border-green/60 peer-checked:bg-green/[0.12] peer-checked:text-green peer-focus-visible:outline-[1.5px] peer-focus-visible:outline-offset-2 peer-focus-visible:outline-green">
               {label}
             </span>
           </label>
@@ -139,18 +139,18 @@ export function ReserveForm() {
   return (
     <>
       {/* method="dialog" keeps details out of the URL if submitted before the page is ready */}
-      <form method="dialog" noValidate onSubmit={submit} hidden={checked} aria-labelledby="cta-title" className="mt-8 space-y-5">
+      <form method="dialog" noValidate onSubmit={submit} hidden={checked} aria-labelledby="reserve-title" className="mt-5 space-y-4">
         <InterestChannel />
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-4 sm:grid-cols-2">
           <TextField name="name" label="Full identity" autoComplete="name" placeholder="Ada Lovelace" required error={errors.name} onEdit={onEdit} />
-          <TextField name="email" label="Work / domain email" type="email" autoComplete="email" placeholder="ada@company.com" required error={errors.email} onEdit={onEdit} />
+          <TextField name="email" label="Work / domain email" type="email" autoComplete="email" placeholder="ada@acme.com" required error={errors.email} onEdit={onEdit} />
           <TextField name="company" label="Organization" autoComplete="organization" placeholder="Acme AI Inc." />
           <div>
             <label htmlFor="reserve-budget" className="text-sm font-medium text-silver">
               Monthly scale
             </label>
             <div className="relative">
-              <select id="reserve-budget" name="budget" defaultValue="" className={`${control} h-12 cursor-pointer appearance-none pr-11`}>
+              <select id="reserve-budget" name="budget" defaultValue="" className={`${control} h-12 cursor-pointer appearance-none pr-9`}>
                 <option value="" className="bg-graphite">
                   Select range...
                 </option>
@@ -178,7 +178,7 @@ export function ReserveForm() {
           <textarea
             id="reserve-message"
             name="message"
-            rows={4}
+            rows={3}
             maxLength={MESSAGE_LIMIT}
             onChange={(e) => setLength(e.currentTarget.value.length)}
             placeholder="Tell us about your use case, cluster size, and deployment timeline..."
@@ -203,7 +203,7 @@ export function ReserveForm() {
       </form>
 
       {checked && (
-        <div ref={message} tabIndex={-1} role="status" className="mt-8 rounded-2xl border border-hair-strong bg-white/[0.03] p-6 outline-none sm:p-8">
+        <div ref={message} tabIndex={-1} role="status" className="mt-6 rounded-2xl border border-hair-strong bg-white/[0.03] p-6 outline-none">
           <p className="text-xl font-medium tracking-[-0.02em] text-pearl">Your request has not been sent.</p>
           <p className="mt-3 leading-relaxed text-ash">
             Online requests aren&rsquo;t open yet. Please reach our team through the contact page.

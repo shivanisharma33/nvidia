@@ -55,7 +55,6 @@ export type NavLink = { label: string; href: string };
 export const sectionNav = [
   { href: "#overview", label: "Overview" },
   { href: "#specs", label: "Specifications" },
-  { href: "#performance", label: "Performance" },
   { href: "#workloads", label: "Workloads" },
   { href: "#infrastructure", label: "Infrastructure" },
 ];

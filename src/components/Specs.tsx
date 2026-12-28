@@ -32,7 +32,7 @@ function Figure({ value, className = "" }: { value: string; className?: string }
   return (
     <span className={`tabular whitespace-nowrap font-extrabold leading-none tracking-[-0.045em] text-pearl ${className}`}>
       {n}
-      {unit && <span className="ml-[0.3em] text-[0.36em] font-medium tracking-normal text-ash">{unit}</span>}
+      {unit && <span className="ml-[0.3em] text-[max(0.36em,11px)] font-medium tracking-normal text-ash">{unit}</span>}
     </span>
   );
 }
@@ -130,7 +130,7 @@ export function Specs() {
                   const n = parseFloat(figure(row, mode));
                   return (
                     <div key={name} className="flex flex-col-reverse">
-                      <dt className="border-t border-hair-strong pt-4 text-[0.72rem] text-silver sm:text-sm">{name}</dt>
+                      <dt className="border-t border-hair-strong pt-4 text-[0.69rem] tracking-[-0.02em] text-silver sm:text-sm sm:tracking-normal">{name}</dt>
                       <dd className="flex h-[280px] flex-col justify-end sm:h-[340px]">
                         <span
                           className={`tabular font-extrabold leading-none tracking-[-0.045em] text-pearl ${
@@ -157,13 +157,13 @@ export function Specs() {
             <div className="flex flex-col justify-between gap-10 border-t border-hair-strong p-6 sm:p-10 lg:border-l lg:border-t-0">
               <h3 className="text-lg font-medium tracking-[-0.02em] text-pearl lg:leading-[46px]">Fifth-generation NVLink</h3>
               <NvlinkDiagram />
-              <dl className="flex items-end justify-between gap-6">
+              <dl className="flex items-end justify-between gap-4 sm:gap-6">
                 <div className="flex flex-col-reverse gap-3">
                   <dt className="text-sm text-ash">Total bandwidth</dt>
                   <dd><Figure value={spec("Total NVLink bandwidth").value} className="text-[2.6rem] sm:text-[3.4rem]" /></dd>
                 </div>
                 <div className="flex flex-col-reverse gap-3">
-                  <dt className="text-sm text-ash">GPU-to-GPU</dt>
+                  <dt className="whitespace-nowrap text-sm text-ash">GPU-to-GPU</dt>
                   <dd><Figure value={spec("NVLink GPU-to-GPU bandwidth").value} className="text-[1.7rem] sm:text-[2.2rem]" /></dd>
                 </div>
               </dl>

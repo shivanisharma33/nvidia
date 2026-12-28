@@ -51,7 +51,7 @@ export function SiteHeader() {
 
       <div className="relative flex h-16 items-center justify-between gap-4 px-5 sm:px-10">
         <a href="#top" aria-label="NeoCloudz, back to top" className="shrink-0">
-          <Wordmark alt="" eager className="h-8 w-auto" />
+          <Wordmark alt="" eager className="h-7 w-auto min-[360px]:h-8" />
         </a>
 
         <nav aria-label="Primary" className="absolute left-1/2 hidden -translate-x-1/2 lg:block">
@@ -90,13 +90,13 @@ export function SiteHeader() {
           </a>
           <a
             href={SIGN_UP_URL}
-            className="whitespace-nowrap rounded-md border border-green/45 bg-green/[0.06] px-[18px] py-[9px] text-sm font-bold text-green transition-colors hover:bg-green/[0.14]"
+            className="whitespace-nowrap rounded-md border border-green/45 bg-green/[0.06] px-3 py-[9px] text-sm font-bold min-[360px]:px-[18px] text-green transition-colors hover:bg-green/[0.14]"
           >
             Sign Up
           </a>
           <button
             type="button"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-md border border-hair bg-white/[0.04] text-pearl lg:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-hair bg-white/[0.04] text-pearl lg:hidden"
             aria-expanded={open}
             aria-controls="mobile-nav"
             aria-label={open ? "Close menu" : "Open menu"}
