@@ -1,36 +1,27 @@
 import Image from "next/image";
-import { CONTACT_URL, sources } from "@/content/b300";
-import { ArrowUpRight, ButtonLink, Container, Accent } from "./ui";
+import { sources } from "@/content/b300";
+import { ReserveForm } from "./ReserveForm";
+import { ArrowUpRight, Container, Accent } from "./ui";
 import gpu from "../../public/images/b300-gpu.png";
 
 export function FinalCta() {
   return (
-    <section aria-labelledby="cta-title" className="grain relative isolate overflow-hidden border-t border-hair py-16 sm:py-20">
-      <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(45%_60%_at_78%_50%,rgb(45_255_122/0.12),transparent_70%),radial-gradient(30%_40%_at_78%_60%,rgb(45_255_122/0.08),transparent_70%)]" />
+    <section id="reserve" aria-labelledby="cta-title" className="border-t border-hair py-16 sm:py-20">
       <Container>
-        <div className="grid items-center gap-14 lg:grid-cols-[1.2fr_0.8fr]">
-          <div data-reveal>
-            <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-green">Available now</p>
-            <h2 id="cta-title" className="mt-6 text-[2.8rem] font-medium leading-[0.98] tracking-[-0.045em] text-pearl sm:text-[4.6rem]">
-              Reserve your <br />
-              <Accent className="text-[1.05em]">NVIDIA B300</Accent> capacity.
-            </h2>
-            <p className="mt-7 max-w-lg text-lg leading-relaxed text-silver">
-              Tell us your GPU count, timeline and term. Our team will come back with availability and a quote.
-            </p>
-            <div className="mt-10 flex flex-wrap gap-3">
-              <ButtonLink href={CONTACT_URL}>Let&rsquo;s connect</ButtonLink>
-              <ButtonLink href="#specs" variant="ghost">
-                Review the specs
-              </ButtonLink>
+        <div data-reveal className="grid overflow-hidden rounded-[28px] border border-hair-strong bg-onyx lg:grid-cols-[0.85fr_1fr]">
+          <div className="grain relative isolate flex min-h-[320px] items-center justify-center overflow-hidden border-b border-hair p-8 sm:p-12 lg:border-b-0 lg:border-r">
+            <div aria-hidden className="absolute inset-0 -z-10 bg-[radial-gradient(60%_45%_at_50%_42%,rgb(200_255_220/0.09),transparent_75%),linear-gradient(180deg,#111911,#080c08)]" />
+            <div className="relative w-[min(400px,58vw)] lg:w-full lg:max-w-[400px]">
+              <div aria-hidden className="absolute inset-x-[8%] -bottom-[3%] -z-10 h-[9%] rounded-[50%] bg-black/70 blur-xl" />
+              <Image src={gpu} alt="NVIDIA B300 bare metal GPU system" sizes="(min-width: 1024px) 400px, 58vw" className="h-auto w-full" />
             </div>
           </div>
 
-          <div data-reveal className="relative mx-auto w-[min(360px,70vw)]">
-            <div aria-hidden className="absolute inset-[10%] -z-10 rounded-full bg-green/15 blur-[70px]" />
-            <div data-parallax>
-              <Image src={gpu} alt="" sizes="360px" className="h-auto w-full drop-shadow-[0_40px_60px_rgb(0_0_0/0.75)]" />
-            </div>
+          <div className="p-6 sm:p-12">
+            <h2 id="cta-title" className="text-[2.1rem] font-extrabold leading-[1.04] tracking-[-0.035em] text-pearl sm:text-[2.8rem]">
+              Reserve your <Accent className="whitespace-nowrap">NVIDIA B300</Accent>
+            </h2>
+            <ReserveForm />
           </div>
         </div>
       </Container>

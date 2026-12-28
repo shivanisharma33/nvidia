@@ -41,6 +41,8 @@ export const sources: Record<
 export const CONTACT_URL =
   "https://www.neocloudz.com/contact?source=b300-landing&cta=reserve_capacity";
 export const SITE_URL = "https://www.neocloudz.com";
+export const SIGN_IN_URL = "https://console.neocloudz.com/authentication/signin";
+export const SIGN_UP_URL = "https://console.neocloudz.com/authentication/signup";
 
 /* ------------------------------------------------------------------ */
 /* Site navigation and footer, mirroring https://www.neocloudz.com/    */

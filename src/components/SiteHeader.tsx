@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { CONTACT_URL, sectionNav } from "@/content/b300";
+import { SIGN_IN_URL, SIGN_UP_URL, sectionNav } from "@/content/b300";
 import { Wordmark } from "./ui";
 
 export function SiteHeader() {
@@ -83,13 +83,16 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href={CONTACT_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="whitespace-nowrap rounded-md border border-green/45 bg-green/[0.06] px-3 py-[9px] text-[13px] font-bold text-green transition-colors hover:bg-green/[0.14] sm:px-[18px]"
+            href={SIGN_IN_URL}
+            className="hidden whitespace-nowrap rounded-md px-3 py-[9px] text-sm font-semibold text-silver transition-colors hover:text-pearl sm:block"
           >
-            Reserve capacity
-            <span className="sr-only"> (opens in a new tab)</span>
+            Sign In
+          </a>
+          <a
+            href={SIGN_UP_URL}
+            className="whitespace-nowrap rounded-md border border-green/45 bg-green/[0.06] px-[18px] py-[9px] text-sm font-bold text-green transition-colors hover:bg-green/[0.14]"
+          >
+            Sign Up
           </a>
           <button
             type="button"
@@ -133,13 +136,17 @@ export function SiteHeader() {
           </ul>
         </nav>
         <a
-          href={CONTACT_URL}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={SIGN_IN_URL}
+          className="mt-4 flex h-11 items-center justify-center rounded-md border border-hair-strong bg-white/[0.04] text-sm font-semibold text-pearl sm:hidden"
+        >
+          Sign In
+        </a>
+        <a
+          href="#reserve"
+          onClick={() => setOpen(false)}
           className="mt-4 flex h-11 items-center justify-center rounded-md border border-green/45 bg-green/[0.06] text-sm font-bold text-green"
         >
           Reserve capacity
-          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </div>
     </header>

@@ -1,4 +1,4 @@
-import { CONTACT_URL, heroCallouts, proofPoints } from "@/content/b300";
+import { heroCallouts, proofPoints } from "@/content/b300";
 import { HeroModel } from "./HeroModel";
 import { ButtonLink, Container, Icon } from "./ui";
 
@@ -85,7 +85,7 @@ export function Hero() {
         </p>
 
         <div className="in-rise mt-9 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "420ms" }}>
-          <ButtonLink href={CONTACT_URL}>Reserve capacity</ButtonLink>
+          <ButtonLink href="#reserve">Reserve capacity</ButtonLink>
           <ButtonLink href="#specs" variant="ghost">
             Explore the specs
           </ButtonLink>
