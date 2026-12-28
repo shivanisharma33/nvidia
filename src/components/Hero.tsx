@@ -10,7 +10,7 @@ function CalloutBlock({ c, side, delay }: { c: Callout; side: "left" | "right"; 
   return (
     <div className={`flex w-full items-center gap-3 min-[1600px]:gap-5 ${left ? "flex-row justify-end text-right" : "flex-row-reverse justify-end text-left"}`}>
       <div className="in-rise shrink-0" style={{ ["--d" as string]: `${delay}ms` }}>
-        <p className="font-mono text-[0.68rem] uppercase tracking-[0.18em] text-ash">{c.label}</p>
+        <p className="font-mono text-[0.68rem] uppercase tracking-[0.1em] text-ash min-[1420px]:tracking-[0.18em]">{c.label}</p>
         <p className="mt-2 whitespace-nowrap text-pearl">
           <span className="tabular text-[2.6rem] font-medium leading-none tracking-[-0.04em]">{c.value}</span>
           <span className="ml-1.5 text-sm text-silver">{c.unit}</span>
@@ -52,8 +52,9 @@ export function Hero() {
       </svg>
 
       <div className="mx-auto grid w-full max-w-[1720px] gap-x-8 px-5 sm:px-10 lg:grid-cols-[minmax(0,1fr)_400px] xl:gap-x-10 xl:grid-cols-[minmax(0,1fr)_420px] min-[1600px]:gap-x-14 min-[1600px]:grid-cols-[minmax(0,1fr)_440px]">
-      <div className="min-w-0">
-      <div className="relative pt-32 text-center sm:pt-36">
+      {/* Same height as the form beside it; the floor reflection fades out below */}
+      <div className="min-w-0 lg:mt-24 lg:flex lg:h-[717px] lg:flex-col">
+      <div className="relative pt-32 text-center sm:pt-36 lg:pt-0">
         <p
           className="in-rise mx-auto inline-flex items-center gap-2.5 rounded-full border border-hair-strong bg-white/[0.03] px-4 py-1.5 text-[0.82rem] text-silver backdrop-blur"
           style={{ ["--d" as string]: "0ms" }}
@@ -65,15 +66,15 @@ export function Hero() {
           Available now in U.S.-based data centers
         </p>
 
-        <h1 id="hero-title" className="mt-8">
+        <h1 id="hero-title" className="mt-8 lg:mt-5">
           <span
-            className="in-rise block bg-gradient-to-b from-pearl via-pearl to-silver/70 bg-clip-text text-[3.6rem] font-black leading-[0.92] tracking-[-0.05em] text-transparent sm:text-[6rem] lg:text-[5rem] xl:text-[7.25rem]"
+            className="in-rise block bg-gradient-to-b from-pearl via-pearl to-silver/70 bg-clip-text text-[3.6rem] font-black leading-[0.92] tracking-[-0.05em] text-transparent sm:text-[6rem] lg:text-[5rem] xl:text-[6rem]"
             style={{ ["--d" as string]: "100ms" }}
           >
             NVIDIA B300
           </span>
           <span
-            className="in-rise mt-3 block text-[2.1rem] font-extrabold leading-tight tracking-[-0.04em] text-green sm:text-[3.2rem] lg:text-[2.5rem] xl:text-[3.2rem]"
+            className="in-rise mt-3 block lg:mt-2 text-[2.1rem] font-extrabold leading-tight tracking-[-0.04em] text-green sm:text-[3.2rem] lg:text-[2.4rem] xl:text-[2.7rem]"
             style={{ ["--d" as string]: "220ms" }}
           >
             Bare Metal GPU Capacity
@@ -81,14 +82,14 @@ export function Hero() {
         </h1>
 
         <p
-          className="in-rise mx-auto mt-7 max-w-xl text-[1.08rem] leading-relaxed text-silver sm:text-lg"
+          className="in-rise mx-auto mt-7 max-w-xl text-[1.08rem] leading-relaxed text-silver sm:text-lg lg:mt-4 lg:max-w-[41rem] lg:text-base"
           style={{ ["--d" as string]: "320ms" }}
         >
           High-performance, dedicated GPU infrastructure for your next build. Eight NVIDIA Blackwell Ultra GPUs per HGX
           B300 system, single-tenant, with root access.
         </p>
 
-        <div className="in-rise mt-9 flex flex-wrap justify-center gap-3" style={{ ["--d" as string]: "420ms" }}>
+        <div className="in-rise mt-9 flex lg:mt-6 flex-wrap justify-center gap-3" style={{ ["--d" as string]: "420ms" }}>
           <ButtonLink href="#reserve">Reserve capacity</ButtonLink>
           <ButtonLink href="#specs" variant="ghost">
             Explore the specs
@@ -97,14 +98,14 @@ export function Hero() {
       </div>
 
       {/* Product stage */}
-      <div className="relative mt-10 sm:mt-6">
-        <div className="relative grid items-center min-[1420px]:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
-          <div className="hidden flex-col items-end gap-28 min-[1420px]:flex">
+      <div className="relative mt-10 sm:mt-6 lg:mt-auto">
+        <div className="relative grid items-center lg:-mb-[106px] xl:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+          <div className="hidden flex-col items-end gap-24 xl:flex">
             <CalloutBlock c={tl} side="left" delay={900} />
             <CalloutBlock c={bl} side="left" delay={1100} />
           </div>
 
-          <div className="relative mx-auto w-[min(420px,78vw)]">
+          <div className="relative mx-auto w-[min(420px,78vw)] lg:w-[200px] xl:w-[296px]">
             {/* rings */}
             <svg aria-hidden viewBox="0 0 600 600" className="absolute left-1/2 top-1/2 -z-10 w-[170%] -translate-x-1/2 -translate-y-1/2">
               {[150, 210, 280].map((r, i) => (
@@ -120,20 +121,20 @@ export function Hero() {
             <div aria-hidden className="absolute inset-x-[-40%] bottom-28 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
           </div>
 
-          <div className="hidden flex-col items-start gap-28 min-[1420px]:flex">
+          <div className="hidden flex-col items-start gap-24 xl:flex">
             <CalloutBlock c={tr} side="right" delay={1000} />
             <CalloutBlock c={br} side="right" delay={1200} />
           </div>
         </div>
 
         {/* Mobile / tablet callouts */}
-        <dl className="mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hair bg-hair min-[1420px]:hidden">
+        <dl className="relative mt-2 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-hair bg-hair lg:mt-0 lg:grid-cols-4 xl:hidden">
           {heroCallouts.map((c) => (
-            <div key={c.label} className="flex flex-col-reverse bg-onyx p-5">
+            <div key={c.label} className="flex flex-col-reverse bg-onyx p-5 lg:justify-end lg:p-3">
               <dt className="mt-2 font-mono text-[0.69rem] uppercase tracking-[0.1em] text-ash">{c.label}</dt>
               <dd className="text-pearl">
-                <span className="tabular text-[1.9rem] font-medium leading-none tracking-[-0.04em]">{c.value}</span>
-                <span className="ml-1 text-xs text-silver">{c.unit}</span>
+                <span className="tabular text-[1.9rem] lg:text-[1.5rem] font-medium leading-none tracking-[-0.04em]">{c.value}</span>
+                <span className="ml-1 text-xs text-silver lg:ml-0 lg:mt-1 lg:block lg:text-[11px]">{c.unit}</span>
               </dd>
             </div>
           ))}
@@ -141,9 +142,9 @@ export function Hero() {
       </div>
       </div>
 
-      {/* Capacity form, in view beside the product for as long as the hero is */}
+      {/* Capacity form: level with the hero content beside it on wide screens */}
       <div className="pt-10 lg:pt-24">
-        <div className="in-rise [@media(min-width:1024px)_and_(min-height:840px)]:sticky [@media(min-width:1024px)_and_(min-height:840px)]:top-24" style={{ ["--d" as string]: "500ms" }}>
+        <div className="in-rise" style={{ ["--d" as string]: "500ms" }}>
           <div id="reserve" className="rounded-[24px] border border-hair-strong bg-onyx/90 p-6 transition-colors duration-500 target:border-green/50">
             <h2 id="reserve-title" className="text-[1.55rem] font-extrabold leading-[1.1] tracking-[-0.035em] text-pearl">
               Reserve your <Accent className="whitespace-nowrap">NVIDIA B300</Accent>
@@ -155,7 +156,7 @@ export function Hero() {
       </div>
 
       {/* Proof band (from the banner) */}
-      <Container className="relative mt-12 pb-0">
+      <Container className="relative mt-12 pb-0 xl:mt-24">
         <ul className="grid gap-px overflow-hidden rounded-2xl border border-hair bg-hair sm:grid-cols-3" aria-label="Highlights">
           {proofPoints.map((p) => (
             <li key={p.title} className="flex items-center gap-4 bg-obsidian px-6 py-5">
