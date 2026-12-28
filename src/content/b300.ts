@@ -50,7 +50,7 @@ export const SIGN_UP_URL = "https://console.neocloudz.com/authentication/signup"
 
 const SITE = "https://www.neocloudz.com";
 
-export type NavLink = { label: string; href: string; badge?: string };
+export type NavLink = { label: string; href: string };
 /** In-page navigation for this landing page. */
 export const sectionNav = [
   { href: "#overview", label: "Overview" },
@@ -60,11 +60,11 @@ export const sectionNav = [
   { href: "#infrastructure", label: "Infrastructure" },
 ];
 
-export const footerColumns: { title: string; links: NavLink[] }[] = [
+export const footerColumns: { title: string; body?: string; links: NavLink[] }[] = [
   {
     title: "Products",
     links: [
-      { label: "Token Factory", href: `${SITE}/token-factory`, badge: "Beta" },
+      { label: "Token Factory", href: `${SITE}/token-factory` },
       { label: "AI Factory as a Service", href: `${SITE}/ai-factory-as-a-service` },
       { label: "GPU as a Service", href: `${SITE}/gpu-as-a-service` },
       { label: "ML as a Service", href: `${SITE}/ml-as-a-service` },
@@ -73,38 +73,33 @@ export const footerColumns: { title: string; links: NavLink[] }[] = [
     ],
   },
   {
-    title: "Solutions",
+    title: "Solution",
     links: [
-      { label: "All Solutions", href: `${SITE}/solution` },
       { label: "AI Model Training", href: `${SITE}/solution#training` },
       { label: "AI Inference & Deployment", href: `${SITE}/solution#inference` },
       { label: "Rendering & Simulation", href: `${SITE}/solution#rendering` },
       { label: "Research & Experimentation", href: `${SITE}/solution#research` },
-      { label: "Enterprise Solutions", href: `${SITE}/enterprise` },
     ],
+  },
+  {
+    title: "Enterprise",
+    body: "Dedicated clusters, private networking and SLA-backed uptime.",
+    links: [{ label: "Talk to sales", href: `${SITE}/contact?source=footer&cta=talk_to_sales` }],
   },
   {
     title: "Company",
     links: [
-      { label: "About NeoCloudz", href: `${SITE}/about` },
+      { label: "About Us", href: `${SITE}/about` },
+      { label: "Career", href: `${SITE}/career` },
       { label: "Contact Us", href: `${SITE}/contact?source=footer&cta=contact` },
-      { label: "Careers", href: `${SITE}/career` },
-    ],
-  },
-  {
-    title: "Resources",
-    links: [
-      { label: "Documentation", href: `${SITE}/contact?source=footer&cta=documentation` },
-      { label: "API Reference", href: `${SITE}/contact?source=footer&cta=api_reference` },
-      { label: "Support", href: `${SITE}/contact?source=footer&cta=support` },
     ],
   },
 ];
 
 export const footerLegal: NavLink[] = [
-  { label: "Privacy Policy", href: `${SITE}/privacy-policy` },
-  { label: "Terms of Service", href: `${SITE}/terms-of-service` },
-  { label: "Cookie Policy", href: `${SITE}/cookie-policy` },
+  { label: "Privacy", href: `${SITE}/privacy-policy` },
+  { label: "Terms", href: `${SITE}/terms-of-service` },
+  { label: "Cookies", href: `${SITE}/cookie-policy` },
   { label: "Security", href: `${SITE}/security` },
 ];
 

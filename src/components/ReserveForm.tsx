@@ -22,7 +22,7 @@ const budgets = [
   { value: "range_500k_plus", label: "$500k+" },
 ];
 const MESSAGE_LIMIT = 800;
-const privacy = footerLegal.find((l) => l.label === "Privacy Policy");
+const privacy = footerLegal.find((l) => l.label === "Privacy");
 
 type Field = "name" | "email";
 type Errors = Partial<Record<Field, string>>;

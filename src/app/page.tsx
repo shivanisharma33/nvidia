@@ -5,7 +5,7 @@ import { Specs } from "@/components/Specs";
 import { Performance } from "@/components/Performance";
 import { Workloads } from "@/components/Workloads";
 import { Infrastructure } from "@/components/Infrastructure";
-import { FinalCta, Sources } from "@/components/Closing";
+import { FinalCta } from "@/components/Closing";
 import { SiteFooter } from "@/components/SiteFooter";
 import { Motion } from "@/components/Motion";
 
@@ -21,7 +21,6 @@ export default function Home() {
         <Workloads />
         <Infrastructure />
         <FinalCta />
-        <Sources />
       </main>
       <SiteFooter />
       <Motion />

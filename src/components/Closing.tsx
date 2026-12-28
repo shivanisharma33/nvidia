@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { sources } from "@/content/b300";
 import { ReserveForm } from "./ReserveForm";
-import { ArrowUpRight, Container, Accent } from "./ui";
+import { Container, Accent } from "./ui";
 import gpu from "../../public/images/b300-gpu.png";
 
 export function FinalCta() {
@@ -23,46 +22,6 @@ export function FinalCta() {
             </h2>
             <ReserveForm />
           </div>
-        </div>
-      </Container>
-    </section>
-  );
-}
-
-export function Sources() {
-  return (
-    <section aria-labelledby="sources-title" className="border-t border-hair bg-onyx py-12">
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-          <div>
-            <h2 id="sources-title" className="text-xl font-medium tracking-[-0.02em] text-pearl">
-              Sources
-            </h2>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-smoke">
-              Every figure on this page links to its source. NVIDIA figures are NVIDIA&rsquo;s published platform
-              specifications; node configurations may vary by deployment.
-            </p>
-          </div>
-          <ol className="divide-y divide-hair border-y border-hair">
-            {Object.values(sources).map((s) => (
-              <li key={s.n} id={`source-${s.n}`} className="grid scroll-mt-28 grid-cols-[2.5rem_1fr] gap-2 py-5 text-sm transition-colors target:bg-green/[0.06]">
-                <span className="tabular font-mono text-green">{String(s.n).padStart(2, "0")}</span>
-                <span>
-                  <a
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-pearl transition-colors hover:text-green-soft"
-                  >
-                    {s.title}
-                    <ArrowUpRight className="text-green" />
-                    <span className="sr-only"> (opens in a new tab)</span>
-                  </a>
-                  <span className="mt-1 block text-ash">{s.note}</span>
-                </span>
-              </li>
-            ))}
-          </ol>
         </div>
       </Container>
     </section>
